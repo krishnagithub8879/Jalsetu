@@ -23,14 +23,13 @@ function formatDate(dateString) {
 export default function ReportCard({
   report,
   isAdmin,
-  currentUserEmail,
+  currentUserId,
   isUpdating,
   onStatusChange,
   onRequestDelete,
 }) {
   const navigate = useNavigate();
-  const isOwner =
-    Boolean(currentUserEmail) && report.reporterEmail === currentUserEmail;
+  const isOwner = Boolean(currentUserId) && report.reportedBy === currentUserId;
 
   const detailPath = `/reports/${report.id}`;
 

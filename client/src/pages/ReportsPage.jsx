@@ -81,7 +81,7 @@ export default function ReportsPage() {
         status: statusFilter,
         issueType: issueTypeFilter,
         city: citySearch,
-        reporterEmail: onlyMine && user ? user.email : '',
+        mine: onlyMine,
       });
       setReports(data);
     } catch (err) {
@@ -367,7 +367,7 @@ export default function ReportsPage() {
                 key={report.id}
                 report={report}
                 isAdmin={isAdmin}
-                currentUserEmail={user?.email}
+                currentUserId={user?.id}
                 isUpdating={updatingId === report.id}
                 onStatusChange={handleStatusChange}
                 onRequestDelete={setReportToDelete}

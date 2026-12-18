@@ -82,8 +82,6 @@ export default function ReportIssuePage() {
     try {
       const created = await createReport({
         ...formData,
-        reporterName: user.name,
-        reporterEmail: user.email,
       });
 
       // Redirect to Reports page with a success toast message

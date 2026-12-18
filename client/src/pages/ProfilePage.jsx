@@ -63,7 +63,7 @@ export default function ProfilePage() {
     try {
       const [profileData, reportsData, statsData] = await Promise.all([
         getMyProfile(user.id),
-        getReports(isAdmin ? {} : { reporterEmail: user.email }),
+        getReports(isAdmin ? {} : { mine: true }),
         isAdmin ? getStats() : Promise.resolve(null),
       ]);
 

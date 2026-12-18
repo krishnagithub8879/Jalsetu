@@ -65,13 +65,13 @@ apiClient.interceptors.response.use(
  * Fetch all reports, optionally filtered by status, issueType, city, or mine=1.
  */
 export async function getReports(filters = {}) {
-  const { status = '', issueType = '', city = '', reporterEmail = '' } = filters;
+  const { status = '', issueType = '', city = '', mine = false } = filters;
   const params = {};
 
   if (status) params.status = status;
   if (issueType) params.issueType = issueType;
   if (city && city.trim()) params.city = city.trim();
-  if (reporterEmail) params.mine = '1';
+  if (mine) params.mine = '1';
 
   const { data } = await apiClient.get('/reports', { params });
   const reports = Array.isArray(data) ? data : data?.items || data?.reports;

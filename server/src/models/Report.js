@@ -66,12 +66,6 @@ const reportSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
-    reporterEmail: {
-      type: String,
-      required: true,
-      lowercase: true,
-      trim: true,
-    },
     // YYYY-MM-DD display date string expected by the frontend
     date: {
       type: String,
@@ -85,6 +79,7 @@ const reportSchema = new mongoose.Schema(
         ret.id = ret._id.toString();
         delete ret._id;
         delete ret.__v;
+        delete ret.reporterEmail;
         if (!ret.date && ret.createdAt) {
           ret.date = new Date(ret.createdAt).toISOString().slice(0, 10);
         }

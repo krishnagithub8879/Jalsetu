@@ -225,7 +225,7 @@ export default function ReportDetailPage() {
   }
 
   const currentStepIndex = Math.max(0, REPORT_STATUSES.indexOf(report.status));
-  const isOwner = Boolean(user?.email) && report.reporterEmail === user.email;
+  const isOwner = Boolean(user?.id) && report.reportedBy === user.id;
   const lastUpdatedValue = report.updatedAt || report.lastUpdated;
 
   return (

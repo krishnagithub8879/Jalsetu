@@ -146,6 +146,8 @@ The frontend runs on `http://localhost:5173` and proxies `/api` requests to `htt
 | `PUT` | `/api/reports/:id/status` | Admin Only | Update report status (`Reported`, `In Progress`, `Resolved`) |
 | `DELETE` | `/api/reports/:id` | Admin Only | Delete a report by ID |
 
+Report responses do not include personal data such as reporter email addresses. They expose the reporter's display name and an opaque `reportedBy` user ID for authenticated ownership checks.
+
 ---
 
 ## Screenshots

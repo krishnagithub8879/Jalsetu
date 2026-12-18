@@ -107,7 +107,7 @@ export async function updateMe(req, res, next) {
 export async function getMySummary(req, res, next) {
   try {
     const userReports = await Report.find({
-      $or: [{ reportedBy: req.user._id }, { reporterEmail: req.user.email }],
+      reportedBy: req.user._id,
     }).select('status');
 
     const active = userReports.filter(

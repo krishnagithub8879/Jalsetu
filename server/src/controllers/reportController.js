@@ -45,15 +45,13 @@ export async function getReports(req, res, next) {
 
     // Apply "mine=1" only when a valid authenticated user is attached by optionalAuth
     if (mine === '1' && req.user) {
-      const ownerCondition = {
-        $or: [{ reportedBy: req.user._id }, { reporterEmail: req.user.email }],
-      };
+      const ownerCondition = { reportedBy: req.user._id };
 
       if (query.$or) {
         query.$and = [{ $or: query.$or }, ownerCondition];
         delete query.$or;
       } else {
-        query.$or = ownerCondition.$or;
+        query.reportedBy = ownerCondition.reportedBy;
       }
     }
 
@@ -157,7 +155,6 @@ export async function createReport(req, res, next) {
       status: 'Reported',
       reportedBy: req.user._id,
       reporterName: req.user.name,
-      reporterEmail: req.user.email,
       date: new Date().toISOString().slice(0, 10),
     });
 
