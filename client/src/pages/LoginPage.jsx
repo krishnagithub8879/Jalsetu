@@ -1,16 +1,10 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import {
-  AlertCircle,
-  Droplets,
-  Info,
-  Loader2,
-  Lock,
-  LogIn,
-  Mail,
-} from 'lucide-react';
+import { AlertCircle, Info } from 'lucide-react';
 import { useAuth } from '../AuthContext';
-import FormField, { getControlClasses } from '../components/FormField';
+import LoginBrandPanel from '../components/login/LoginBrandPanel';
+import LoginFormFields from '../components/login/LoginFormFields';
+import LoginSubmitButton from '../components/login/LoginSubmitButton';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -59,38 +53,25 @@ export default function LoginPage() {
     }
   };
 
+  const handleEmailChange = (event) => {
+    setEmail(event.target.value);
+    if (fieldErrors.email) {
+      setFieldErrors((prev) => ({ ...prev, email: '' }));
+    }
+  };
+
+  const handlePasswordChange = (event) => {
+    setPassword(event.target.value);
+    if (fieldErrors.password) {
+      setFieldErrors((prev) => ({ ...prev, password: '' }));
+    }
+  };
+
   return (
     <section className="flex items-center justify-center py-6 sm:py-10">
       {/* Split-screen card on desktop; form-only on mobile */}
       <div className="grid w-full max-w-4xl overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md lg:min-h-[560px] lg:grid-cols-2">
-        {/* Left Gradient Brand Panel (desktop only) */}
-        <div className="hidden flex-col justify-between bg-gradient-to-br from-[#123B65] via-[#168AAD] to-[#48B8A0] p-8 text-white lg:flex">
-          <div className="inline-flex items-center gap-2.5">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/15 backdrop-blur-sm">
-              <Droplets className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span className="text-xl font-extrabold tracking-tight">
-              JalSetu
-            </span>
-          </div>
-
-          <div className="space-y-3">
-            <p className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
-              UN SDG 6 • Clean Water &amp; Sanitation
-            </p>
-            <h2 className="text-2xl font-extrabold leading-snug">
-              Connecting citizens and municipalities for safer water.
-            </h2>
-            <p className="text-sm leading-relaxed text-white/85">
-              Report supply disruptions, pipe leakages, or water contamination
-              in seconds and follow every issue until it is resolved.
-            </p>
-          </div>
-
-          <p className="text-xs text-white/75">
-            Community Water Monitoring Platform
-          </p>
-        </div>
+        <LoginBrandPanel />
 
         {/* Right Form Column */}
         <div className="flex flex-col justify-center space-y-5 p-6 sm:p-8">
@@ -127,70 +108,14 @@ export default function LoginPage() {
           )}
 
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
-            <FormField
-              id="login-email"
-              label="Email Address"
-              icon={Mail}
-              error={fieldErrors.email}
-            >
-              <input
-                id="login-email"
-                type="email"
-                autoComplete="email"
-                className={getControlClasses(Boolean(fieldErrors.email))}
-                placeholder="you@example.com"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (fieldErrors.email) {
-                    setFieldErrors((prev) => ({ ...prev, email: '' }));
-                  }
-                }}
-                aria-invalid={Boolean(fieldErrors.email)}
-                aria-describedby={
-                  fieldErrors.email ? 'login-email-error' : undefined
-                }
-              />
-            </FormField>
-
-            <FormField
-              id="login-password"
-              label="Password"
-              icon={Lock}
-              error={fieldErrors.password}
-            >
-              <input
-                id="login-password"
-                type="password"
-                autoComplete="current-password"
-                className={getControlClasses(Boolean(fieldErrors.password))}
-                placeholder="Enter password"
-                value={password}
-                onChange={(e) => {
-                  setPassword(e.target.value);
-                  if (fieldErrors.password) {
-                    setFieldErrors((prev) => ({ ...prev, password: '' }));
-                  }
-                }}
-                aria-invalid={Boolean(fieldErrors.password)}
-                aria-describedby={
-                  fieldErrors.password ? 'login-password-error' : undefined
-                }
-              />
-            </FormField>
-
-            <button
-              type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#123B65] to-[#168AAD] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-[#0f3154] hover:to-[#127494] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168AAD] disabled:cursor-not-allowed disabled:opacity-60"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? (
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              ) : (
-                <LogIn className="h-4 w-4" aria-hidden="true" />
-              )}
-              {isSubmitting ? 'Signing in...' : 'Log In'}
-            </button>
+            <LoginFormFields
+              email={email}
+              password={password}
+              fieldErrors={fieldErrors}
+              onEmailChange={handleEmailChange}
+              onPasswordChange={handlePasswordChange}
+            />
+            <LoginSubmitButton isSubmitting={isSubmitting} />
           </form>
 
           <p className="text-center text-sm text-slate-600">
