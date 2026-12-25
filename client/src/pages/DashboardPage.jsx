@@ -25,6 +25,7 @@ import {
 } from 'recharts';
 import { getReports, getStats } from '../api';
 import StatusBadge from '../components/StatusBadge';
+import { formatDate } from '../utils/formatters';
 
 // Status colours matching the colour-coded status badges
 const STATUS_COLORS = {
@@ -41,16 +42,6 @@ const SHORT_ISSUE_LABELS = {
   'Low Pressure': 'Low Pressure',
   Other: 'Other',
 };
-
-function formatDate(dateString) {
-  const parsed = new Date(`${dateString}T00:00:00`);
-  if (Number.isNaN(parsed.getTime())) return dateString;
-  return parsed.toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-}
 
 export default function DashboardPage() {
   const [stats, setStats] = useState(null);

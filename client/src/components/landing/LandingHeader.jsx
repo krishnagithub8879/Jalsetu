@@ -11,14 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../../AuthContext';
-
-// Build 1–2 uppercase initials from the user's name
-function getInitials(name) {
-  const parts = (name || '').trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return 'U';
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-}
+import { getInitials } from '../../utils/formatters';
 
 // Extract the user's first name for the compact desktop trigger
 function getFirstName(name) {

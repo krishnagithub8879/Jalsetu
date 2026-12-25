@@ -10,6 +10,7 @@ import {
   RotateCcw,
   Wrench,
 } from 'lucide-react';
+import { formatDate } from '../../utils/formatters';
 import StatusBadge from '../StatusBadge';
 
 // Map each issue type to its Lucide icon and soft tinted header styling
@@ -40,17 +41,6 @@ const ISSUE_VISUALS = {
     iconClass: 'bg-white text-[#123B65] shadow-sm',
   },
 };
-
-// Format ISO date string (YYYY-MM-DD) into a readable date
-function formatDate(dateString) {
-  const parsed = new Date(`${dateString}T00:00:00`);
-  if (Number.isNaN(parsed.getTime())) return dateString;
-  return parsed.toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-}
 
 /**
  * Section 02: Shows the 3 newest reports from getReports() as story-style cards,

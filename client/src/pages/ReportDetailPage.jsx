@@ -19,21 +19,7 @@ import ConfirmModal from '../components/ConfirmModal';
 import StatusBadge from '../components/StatusBadge';
 import Toast from '../components/Toast';
 import { REPORT_STATUSES } from '../constants';
-
-// Format ISO date string (YYYY-MM-DD) into a readable Indian date
-function formatDate(dateString) {
-  if (!dateString) return '';
-  const normalized = dateString.includes('T')
-    ? dateString
-    : `${dateString}T00:00:00`;
-  const parsed = new Date(normalized);
-  if (Number.isNaN(parsed.getTime())) return dateString;
-  return parsed.toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-}
+import { formatDate } from '../utils/formatters';
 
 // Icons and short step descriptions for the 3-step status progress tracker
 const STATUS_STEPS = [

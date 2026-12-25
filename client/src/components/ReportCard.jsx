@@ -7,18 +7,8 @@ import {
   User,
 } from 'lucide-react';
 import { REPORT_STATUSES } from '../constants';
+import { formatDate } from '../utils/formatters';
 import StatusBadge from './StatusBadge';
-
-// Format ISO date string (YYYY-MM-DD) into a readable Indian date
-function formatDate(dateString) {
-  const parsed = new Date(`${dateString}T00:00:00`);
-  if (Number.isNaN(parsed.getTime())) return dateString;
-  return parsed.toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-}
 
 export default function ReportCard({
   report,

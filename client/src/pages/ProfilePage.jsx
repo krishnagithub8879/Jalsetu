@@ -20,25 +20,7 @@ import { useAuth } from '../AuthContext';
 import FormField, { getControlClasses } from '../components/FormField';
 import StatusBadge from '../components/StatusBadge';
 import Toast from '../components/Toast';
-
-// Build 1–2 uppercase initials from a user's full name
-function getInitials(name) {
-  const parts = (name || '').trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return 'U';
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-}
-
-// Format YYYY-MM-DD dates into a readable Indian date string
-function formatDate(dateString) {
-  const parsed = new Date(`${dateString}T00:00:00`);
-  if (Number.isNaN(parsed.getTime())) return dateString;
-  return parsed.toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-}
+import { formatDate, getInitials } from '../utils/formatters';
 
 export default function ProfilePage() {
   const { user, isAdmin, roleLabel, updateUser } = useAuth();
