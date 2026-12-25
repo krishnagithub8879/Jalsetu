@@ -6,7 +6,7 @@ import {
   Trash2,
   User,
 } from 'lucide-react';
-import { REPORT_STATUSES } from '../mockData';
+import { REPORT_STATUSES } from '../constants';
 import StatusBadge from './StatusBadge';
 
 // Format ISO date string (YYYY-MM-DD) into a readable Indian date

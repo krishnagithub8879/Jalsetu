@@ -18,7 +18,7 @@ import { useAuth } from '../AuthContext';
 import ConfirmModal from '../components/ConfirmModal';
 import ReportCard from '../components/ReportCard';
 import Toast from '../components/Toast';
-import { ISSUE_TYPES, REPORT_STATUSES } from '../mockData';
+import { ISSUE_TYPES, REPORT_STATUSES } from '../constants';
 
 export default function ReportsPage() {
   const { user, isAuthenticated, isAdmin } = useAuth();
@@ -89,7 +89,7 @@ export default function ReportsPage() {
     } finally {
       setLoading(false);
     }
-  }, [statusFilter, issueTypeFilter, citySearch, onlyMine, user]);
+  }, [statusFilter, issueTypeFilter, citySearch, onlyMine]);
 
   useEffect(() => {
     fetchReports();

@@ -13,7 +13,7 @@ import {
 import { createReport } from '../api';
 import { useAuth } from '../AuthContext';
 import FormField, { getControlClasses } from '../components/FormField';
-import { ISSUE_TYPES } from '../mockData';
+import { ISSUE_TYPES } from '../constants';
 
 const MAX_DESCRIPTION_LENGTH = 300;
 

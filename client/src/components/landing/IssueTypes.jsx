@@ -7,7 +7,7 @@ import {
   Wrench,
 } from 'lucide-react';
 
-// Five numbered water issue categories matching ISSUE_TYPES in mockData.js
+// Five numbered water issue categories matching the shared issue constants.
 const ISSUE_TYPE_CARDS = [
   {
     number: '01',

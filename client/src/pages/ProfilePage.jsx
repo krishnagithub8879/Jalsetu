@@ -62,7 +62,7 @@ export default function ProfilePage() {
     setError('');
     try {
       const [profileData, reportsData, statsData] = await Promise.all([
-        getMyProfile(user.id),
+        getMyProfile(),
         getReports(isAdmin ? {} : { mine: true }),
         isAdmin ? getStats() : Promise.resolve(null),
       ]);
@@ -76,7 +76,7 @@ export default function ProfilePage() {
     } finally {
       setLoading(false);
     }
-  }, [user?.id, user?.email, isAdmin]);
+  }, [user?.id, isAdmin]);
 
   useEffect(() => {
     loadProfileData();
@@ -95,7 +95,7 @@ export default function ProfilePage() {
     setNameError('');
     setIsSaving(true);
     try {
-      const updatedUser = await updateProfile(user.id, { name: trimmed });
+      const updatedUser = await updateProfile({ name: trimmed });
       updateUser(updatedUser);
       setProfile((prev) => (prev ? { ...prev, name: updatedUser.name } : prev));
       setNameInput(updatedUser.name);

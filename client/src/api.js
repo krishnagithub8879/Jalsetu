@@ -179,7 +179,7 @@ export async function register({ name, email, password }) {
 /**
  * Fetch the logged-in user's profile and report counts.
  */
-export async function getMyProfile(_userId) {
+export async function getMyProfile() {
   const { data } = await apiClient.get('/users/me/summary');
   return data;
 }
@@ -187,7 +187,7 @@ export async function getMyProfile(_userId) {
 /**
  * Update the logged-in user's display name (2 to 50 characters).
  */
-export async function updateProfile(_userId, { name } = {}) {
+export async function updateProfile({ name } = {}) {
   const { data } = await apiClient.put('/auth/me', { name });
   return data;
 }
