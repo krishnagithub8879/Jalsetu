@@ -1,3 +1,4 @@
+// Purpose: Renders the fields used to submit a new water issue report.
 import {
   AlignLeft,
   Building2,

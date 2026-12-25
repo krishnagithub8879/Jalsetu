@@ -1,3 +1,4 @@
+// Purpose: Renders the landing page call-to-action section.
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../AuthContext';
 

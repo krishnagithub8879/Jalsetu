@@ -1,3 +1,4 @@
+// Purpose: Handles report listing, creation, updates, details, and deletion.
 import mongoose from 'mongoose';
 import Report, { ISSUE_TYPES, REPORT_STATUSES } from '../models/Report.js';
 export { getStatsSummary } from './reportStatsController.js';

@@ -1,3 +1,4 @@
+// Purpose: Composes the filterable report directory and admin feedback UI.
 import ReportFeedback from '../components/reports/ReportFeedback';
 import ReportFilters from '../components/reports/ReportFilters';
 import ReportsHeader from '../components/reports/ReportsHeader';

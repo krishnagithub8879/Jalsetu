@@ -1,3 +1,4 @@
+// Purpose: Converts unmatched routes and thrown errors into API responses.
 /**
  * Handle unmatched API routes with a clean 404 JSON response.
  */

@@ -1,3 +1,4 @@
+// Purpose: Defines the Tailwind content paths and theme configuration.
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],

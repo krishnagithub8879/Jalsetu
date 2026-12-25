@@ -1,3 +1,4 @@
+// Purpose: Loads and renders the authenticated user profile page.
 import { useCallback, useEffect, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { getMyProfile, getReports, getStats, updateProfile } from '../api';

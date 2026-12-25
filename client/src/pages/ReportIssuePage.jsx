@@ -1,3 +1,4 @@
+// Purpose: Validates and submits a new citizen water issue report.
 import { useState } from 'react';
 import { AlertCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';

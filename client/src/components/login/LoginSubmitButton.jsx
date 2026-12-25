@@ -1,3 +1,4 @@
+// Purpose: Renders the login submit button and its loading state.
 import { Loader2, LogIn } from 'lucide-react';
 
 export default function LoginSubmitButton({ isSubmitting }) {

@@ -1,3 +1,4 @@
+// Purpose: Renders the registration name, email, and password fields.
 import { Lock, Mail, User } from 'lucide-react';
 import FormField, { getControlClasses } from '../FormField';
 

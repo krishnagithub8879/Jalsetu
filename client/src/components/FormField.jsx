@@ -1,3 +1,4 @@
+// Purpose: Wraps form controls with labels, icons, character slots, and inline errors.
 /**
  * Reusable form field wrapper with label, optional left Lucide icon,
  * optional right header slot (such as a character counter), and inline error text.

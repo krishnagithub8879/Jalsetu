@@ -1,3 +1,4 @@
+// Purpose: Displays supported water issue categories and their counts.
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,

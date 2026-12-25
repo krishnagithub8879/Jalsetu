@@ -1,3 +1,4 @@
+// Purpose: Defines report listing, detail, creation, update, and delete routes.
 import express from 'express';
 import { body } from 'express-validator';
 import {

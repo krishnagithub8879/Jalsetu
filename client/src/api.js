@@ -1,3 +1,4 @@
+// Purpose: Provides the Axios client and API request helpers for the frontend.
 import axios from 'axios';
 
 const SESSION_STORAGE_KEY = 'jalsetu_user';

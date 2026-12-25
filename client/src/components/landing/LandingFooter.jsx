@@ -1,3 +1,4 @@
+// Purpose: Renders the landing page footer links and platform information.
 import { Link } from 'react-router-dom';
 import { Droplets } from 'lucide-react';
 

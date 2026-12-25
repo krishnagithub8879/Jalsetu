@@ -1,3 +1,4 @@
+// Purpose: Loads and renders the authenticated analytics dashboard.
 import { useCallback, useEffect, useState } from 'react';
 import {
   AlertCircle,

@@ -1,3 +1,4 @@
+// Purpose: Displays a color-coded badge for a report status.
 import { AlertCircle, CheckCircle2, Clock } from 'lucide-react';
 
 const STATUS_CONFIG = {

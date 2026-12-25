@@ -1,3 +1,4 @@
+// Purpose: Handles the aggregate report statistics endpoint.
 import Report, { ISSUE_TYPES, REPORT_STATUSES } from '../models/Report.js';
 
 /**

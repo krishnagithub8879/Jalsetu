@@ -1,3 +1,4 @@
+// Purpose: Renders the desktop brand panel on the login page.
 import { Droplets } from 'lucide-react';
 
 export default function LoginBrandPanel() {

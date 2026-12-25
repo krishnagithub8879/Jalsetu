@@ -1,3 +1,4 @@
+// Purpose: Restricts protected routes to authenticated users and preserves redirects.
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 

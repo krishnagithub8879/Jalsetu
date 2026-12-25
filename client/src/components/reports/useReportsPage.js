@@ -1,3 +1,4 @@
+// Purpose: Holds reports-page filters, fetching, and admin mutation behavior.
 import { useCallback, useEffect, useState } from 'react';
 import {
   useLocation,

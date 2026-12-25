@@ -1,3 +1,4 @@
+<!-- Purpose: Explains JalSetu features, organisation, setup, and API contracts. -->
 # JalSetu — Citizen Water Issue Tracker (UN SDG 6)
 
 JalSetu is a full-stack MERN application built in support of **UN Sustainable Development Goal 6: Clean Water and Sanitation**. It enables citizens to report local water problems—such as contaminated tap water, pipe leakages, supply cut-offs, and low pressure—and track municipal resolution from initial submission through repair to verified completion.
@@ -26,6 +27,21 @@ JalSetu is a full-stack MERN application built in support of **UN Sustainable De
 
 ---
 
+## How this project is organised
+
+- `client/src/main.jsx` starts the React application, while `App.jsx` defines the routes and shared shell.
+- `client/src/pages/` contains route-level screens; each page keeps its request and page state close to the screen that uses it.
+- `client/src/components/` contains reusable UI pieces, grouped by feature such as `landing/`, `reports/`, `report-detail/`, `profile/`, and `sidebar/`.
+- `client/src/api.js` is the single frontend request layer, and `AuthContext.jsx` owns the logged-in session and profile actions.
+- `client/src/constants.js` stores shared issue and status values, while `client/src/utils/formatters.js` stores shared date and initials formatting.
+- `server/src/server.js` loads configuration, connects to MongoDB, and starts the HTTP server; `app.js` assembles Express middleware and routes.
+- `server/src/routes/` maps URLs to controllers, `controllers/` handles request/response logic, and `middleware/` handles authentication, validation, and errors.
+- `server/src/models/` defines the User and Report database schemas; `config/db.js` contains the MongoDB connection helper.
+- `server/src/utils/stripReporterEmails.js` is a retained maintenance utility; `server/src/utils/seed.js` is only for intentionally preparing a fresh local database.
+- The frontend calls the backend through `api.js`, routes pass requests to controllers, controllers use models for MongoDB access, and JSON responses return to the page components.
+
+---
+
 ## Folder Structure
 
 ```text
@@ -36,7 +52,7 @@ Jalsetu/
 │   │   ├── pages/              # Route pages (Landing, Reports, Detail, Dashboard, Profile, Auth)
 │   │   ├── api.js              # Axios client + interceptors
 │   │   ├── AuthContext.jsx     # Session + JWT state management
-│   │   └── mockData.js         # Shared constants (ISSUE_TYPES, REPORT_STATUSES)
+│   │   └── constants.js        # Shared constants (ISSUE_TYPES, REPORT_STATUSES)
 │   ├── .env.example
 │   ├── index.html
 │   ├── package.json
@@ -77,7 +93,9 @@ npm install
 cp .env.example .env
 ```
 
-Edit `server/.env` and set your `MONGO_URI` and a strong random `JWT_SECRET`, then seed the database and start the API server:
+Edit `server/.env` and set your `MONGO_URI` and a strong random `JWT_SECRET`, then start the API server:
+
+> **Danger: `npm run seed` deletes all users and reports before inserting demo data. Use it only on a fresh local database. Never run it against deployed or valuable data.**
 
 ```bash
 npm run seed

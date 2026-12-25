@@ -1,3 +1,4 @@
+// Purpose: Configures the Vite development and production build.
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 

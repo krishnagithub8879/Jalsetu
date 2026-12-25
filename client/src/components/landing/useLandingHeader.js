@@ -1,3 +1,4 @@
+// Purpose: Holds landing header scroll, menu, focus, and authentication behavior.
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '../../AuthContext';

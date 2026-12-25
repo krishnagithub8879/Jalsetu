@@ -1,3 +1,4 @@
+// Purpose: Loads and composes the public landing page sections.
 import { useCallback, useEffect, useState } from 'react';
 import { getReports, getStats } from '../api';
 import FinalCta from '../components/landing/FinalCta';

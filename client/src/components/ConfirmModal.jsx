@@ -1,3 +1,4 @@
+// Purpose: Renders an accessible confirmation dialog for destructive actions.
 import { useEffect, useRef } from 'react';
 import { AlertTriangle, Trash2, X } from 'lucide-react';
 

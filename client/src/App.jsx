@@ -1,3 +1,4 @@
+// Purpose: Defines the client routes and shared application shell.
 import { useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Droplets, Menu, PanelLeftClose, PanelLeftOpen } from 'lucide-react';

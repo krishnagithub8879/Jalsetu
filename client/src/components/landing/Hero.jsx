@@ -1,3 +1,4 @@
+// Purpose: Renders the landing page hero section and primary action.
 import { Link } from 'react-router-dom';
 import StatusPanel from './StatusPanel';
 

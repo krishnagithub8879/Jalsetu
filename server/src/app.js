@@ -1,3 +1,4 @@
+// Purpose: Builds the Express application with middleware and API routes.
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';

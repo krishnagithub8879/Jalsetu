@@ -1,3 +1,4 @@
+// Purpose: Handles registration, login, current-user, and profile update requests.
 import jwt from 'jsonwebtoken';
 import Report from '../models/Report.js';
 import User from '../models/User.js';

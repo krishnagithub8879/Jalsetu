@@ -1,3 +1,4 @@
+// Purpose: Renders the authenticated application sidebar navigation.
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../AuthContext';

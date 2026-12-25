@@ -1,3 +1,4 @@
+// Purpose: Loads environment settings, connects MongoDB, and starts the HTTP server.
 import dotenv from 'dotenv';
 import app from './app.js';
 import { connectDB } from './config/db.js';

@@ -1,3 +1,4 @@
+// Purpose: Displays one report summary card with status and admin actions.
 import { useNavigate } from 'react-router-dom';
 import {
   Calendar,

@@ -1,3 +1,4 @@
+// Purpose: Loads and renders one report's details, progress, and admin actions.
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { deleteReport, getReportById, updateStatus } from '../api';

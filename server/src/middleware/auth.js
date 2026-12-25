@@ -1,3 +1,4 @@
+// Purpose: Verifies JWTs and applies authentication and role guards.
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 

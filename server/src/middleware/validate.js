@@ -1,3 +1,4 @@
+// Purpose: Returns validation middleware for consistent request error responses.
 import { validationResult } from 'express-validator';
 
 /**

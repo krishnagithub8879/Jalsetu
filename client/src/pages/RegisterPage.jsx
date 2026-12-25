@@ -1,3 +1,4 @@
+// Purpose: Handles citizen registration validation and account creation.
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AlertCircle } from 'lucide-react';

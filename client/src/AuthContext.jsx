@@ -1,3 +1,4 @@
+// Purpose: Stores authentication state and exposes login, registration, and profile actions.
 import { createContext, useContext, useEffect, useState } from 'react';
 import * as api from './api';
 

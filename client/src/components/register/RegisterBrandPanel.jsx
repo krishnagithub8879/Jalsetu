@@ -1,3 +1,4 @@
+// Purpose: Renders the desktop brand panel on the registration page.
 import { Droplets } from 'lucide-react';
 
 export default function RegisterBrandPanel() {

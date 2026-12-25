@@ -1,3 +1,4 @@
+// Purpose: Handles login validation, authentication, and redirect behavior.
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AlertCircle, Info } from 'lucide-react';

@@ -1,3 +1,4 @@
+// Purpose: Composes the sticky landing page header and its navigation sections.
 import LandingBrand from './LandingBrand';
 import LandingDesktopActions from './LandingDesktopActions';
 import LandingDesktopNavigation from './LandingDesktopNavigation';

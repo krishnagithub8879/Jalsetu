@@ -1,3 +1,4 @@
+// Purpose: Resets the browser scroll position when the route changes.
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 

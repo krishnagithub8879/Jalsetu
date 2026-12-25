@@ -1,3 +1,4 @@
+# Purpose: Lists generated, local, and secret files Git should ignore.
 # Dependencies
 node_modules/
 client/node_modules/

@@ -1,3 +1,4 @@
+// Purpose: Renders report submission and cancellation actions.
 import { Loader2, Send } from 'lucide-react';
 import { Link } from 'react-router-dom';
 

@@ -1,3 +1,4 @@
+// Purpose: Renders the registration submit button and its loading state.
 import { Loader2, UserPlus } from 'lucide-react';
 
 export default function RegisterSubmitButton({ isSubmitting }) {

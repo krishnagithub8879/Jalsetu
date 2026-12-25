@@ -1,3 +1,4 @@
+// Purpose: Defines the Mongoose schema and constants for water reports.
 import mongoose from 'mongoose';
 
 export const ISSUE_TYPES = [

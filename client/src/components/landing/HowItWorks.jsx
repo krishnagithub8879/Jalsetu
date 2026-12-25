@@ -1,3 +1,4 @@
+// Purpose: Explains the three-step water issue reporting process.
 import { Link } from 'react-router-dom';
 
 /**

@@ -1,3 +1,4 @@
+// Purpose: Renders the heading and explanation for the report form.
 export default function ReportIssueHeader() {
   return (
     <div>

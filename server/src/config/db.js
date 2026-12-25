@@ -1,3 +1,4 @@
+// Purpose: Opens the MongoDB connection used by the API server.
 import mongoose from 'mongoose';
 
 /**

@@ -1,3 +1,4 @@
+// Purpose: Defines the user schema and password hashing behavior.
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
 

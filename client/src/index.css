@@ -1,3 +1,4 @@
+/* Purpose: Defines Tailwind layers and global frontend styles. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

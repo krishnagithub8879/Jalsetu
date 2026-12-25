@@ -1,3 +1,4 @@
+// Purpose: Displays temporary success or error feedback messages.
 import { useEffect } from 'react';
 import { AlertCircle, CheckCircle2, X } from 'lucide-react';
 

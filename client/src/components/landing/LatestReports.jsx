@@ -1,3 +1,4 @@
+// Purpose: Shows the newest public reports on the landing page.
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,

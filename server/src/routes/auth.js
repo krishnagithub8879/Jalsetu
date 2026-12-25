@@ -1,3 +1,4 @@
+// Purpose: Defines authentication and profile API routes.
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import { body } from 'express-validator';

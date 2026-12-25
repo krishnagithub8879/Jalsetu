@@ -1,3 +1,4 @@
+// Purpose: Explains how JalSetu supports UN Sustainable Development Goal 6.
 /**
  * Two-column editorial statement explaining how JalSetu aligns with UN SDG 6.
  * Contains no invented statistics.

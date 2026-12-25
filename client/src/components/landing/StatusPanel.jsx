@@ -1,3 +1,4 @@
+// Purpose: Displays landing page summary counts and a retry action.
 import { RotateCcw } from 'lucide-react';
 
 /**
