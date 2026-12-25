@@ -1,18 +1,11 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import {
-  AlertCircle,
-  AlignLeft,
-  Building2,
-  Droplets,
-  FileText,
-  Loader2,
-  MapPin,
-  Send,
-} from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { createReport } from '../api';
 import { useAuth } from '../AuthContext';
-import FormField, { getControlClasses } from '../components/FormField';
+import ReportIssueActions from '../components/report-issue/ReportIssueActions';
+import ReportIssueFields from '../components/report-issue/ReportIssueFields';
+import ReportIssueHeader from '../components/report-issue/ReportIssueHeader';
 import { ISSUE_TYPES } from '../constants';
 
 const MAX_DESCRIPTION_LENGTH = 300;
@@ -104,15 +97,7 @@ export default function ReportIssuePage() {
   return (
     <section className="mx-auto w-full max-w-2xl py-2 sm:py-4">
       <div className="space-y-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8">
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-[#123B65]">
-            Report a Water Issue
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Help local authorities identify and resolve water supply, leakage,
-            or contamination problems in your neighbourhood.
-          </p>
-        </div>
+        <ReportIssueHeader />
 
         {submitError && (
           <div
@@ -125,156 +110,13 @@ export default function ReportIssuePage() {
         )}
 
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
-          <FormField
-            id="report-title"
-            label="Issue Title"
-            required
-            icon={FileText}
-            error={fieldErrors.title}
-          >
-            <input
-              id="report-title"
-              name="title"
-              type="text"
-              className={getControlClasses(Boolean(fieldErrors.title))}
-              placeholder="e.g. Muddy tap water in morning supply"
-              value={formData.title}
-              onChange={handleChange}
-              aria-invalid={Boolean(fieldErrors.title)}
-              aria-describedby={
-                fieldErrors.title ? 'report-title-error' : undefined
-              }
-            />
-          </FormField>
-
-          <FormField
-            id="report-issue-type"
-            label="Issue Type"
-            required
-            icon={Droplets}
-            error={fieldErrors.issueType}
-          >
-            <select
-              id="report-issue-type"
-              name="issueType"
-              className={getControlClasses(Boolean(fieldErrors.issueType))}
-              value={formData.issueType}
-              onChange={handleChange}
-              aria-invalid={Boolean(fieldErrors.issueType)}
-              aria-describedby={
-                fieldErrors.issueType ? 'report-issue-type-error' : undefined
-              }
-            >
-              {ISSUE_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {type}
-                </option>
-              ))}
-            </select>
-          </FormField>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <FormField
-              id="report-area"
-              label="Area / Locality"
-              required
-              icon={MapPin}
-              error={fieldErrors.area}
-            >
-              <input
-                id="report-area"
-                name="area"
-                type="text"
-                className={getControlClasses(Boolean(fieldErrors.area))}
-                placeholder="e.g. Indiranagar 2nd Stage"
-                value={formData.area}
-                onChange={handleChange}
-                aria-invalid={Boolean(fieldErrors.area)}
-                aria-describedby={
-                  fieldErrors.area ? 'report-area-error' : undefined
-                }
-              />
-            </FormField>
-
-            <FormField
-              id="report-city"
-              label="City"
-              required
-              icon={Building2}
-              error={fieldErrors.city}
-            >
-              <input
-                id="report-city"
-                name="city"
-                type="text"
-                className={getControlClasses(Boolean(fieldErrors.city))}
-                placeholder="e.g. Bengaluru"
-                value={formData.city}
-                onChange={handleChange}
-                aria-invalid={Boolean(fieldErrors.city)}
-                aria-describedby={
-                  fieldErrors.city ? 'report-city-error' : undefined
-                }
-              />
-            </FormField>
-          </div>
-
-          <FormField
-            id="report-description"
-            label="Description"
-            required
-            icon={AlignLeft}
-            iconAlign="top"
-            error={fieldErrors.description}
-            headerRight={
-              <span
-                className={`text-xs font-semibold ${
-                  descriptionCount >= MAX_DESCRIPTION_LENGTH
-                    ? 'text-amber-700'
-                    : 'text-slate-500'
-                }`}
-                aria-live="polite"
-              >
-                {descriptionCount}/{MAX_DESCRIPTION_LENGTH}
-              </span>
-            }
-          >
-            <textarea
-              id="report-description"
-              name="description"
-              rows={4}
-              maxLength={MAX_DESCRIPTION_LENGTH}
-              className={getControlClasses(Boolean(fieldErrors.description))}
-              placeholder="Describe the problem, how long it has been happening, and nearby landmarks..."
-              value={formData.description}
-              onChange={handleChange}
-              aria-invalid={Boolean(fieldErrors.description)}
-              aria-describedby={
-                fieldErrors.description ? 'report-description-error' : undefined
-              }
-            />
-          </FormField>
-
-          <div className="flex flex-wrap justify-end gap-3 pt-2">
-            <Link
-              to="/reports"
-              className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#172B4D] transition hover:bg-[#F4F8FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168AAD]"
-            >
-              Cancel
-            </Link>
-            <button
-              type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#123B65] to-[#168AAD] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-[#0f3154] hover:to-[#127494] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168AAD] disabled:cursor-not-allowed disabled:opacity-60"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? (
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              ) : (
-                <Send className="h-4 w-4" aria-hidden="true" />
-              )}
-              {isSubmitting ? 'Submitting Report...' : 'Submit Report'}
-            </button>
-          </div>
+          <ReportIssueFields
+            formData={formData}
+            fieldErrors={fieldErrors}
+            descriptionCount={descriptionCount}
+            handleChange={handleChange}
+          />
+          <ReportIssueActions isSubmitting={isSubmitting} />
         </form>
       </div>
     </section>
