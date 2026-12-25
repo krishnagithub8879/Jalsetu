@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import {
-  AlertCircle,
   AlertTriangle,
   Ban,
   Calendar,
@@ -10,6 +9,7 @@ import {
   RotateCcw,
   Wrench,
 } from 'lucide-react';
+import ErrorAlert from '../ErrorAlert';
 import { formatDate } from '../../utils/formatters';
 import StatusBadge from '../StatusBadge';
 
@@ -95,23 +95,14 @@ export default function LatestReports({ reports, loading, error, onRetry }) {
           ))}
         </div>
       ) : error ? (
-        <div
+        <ErrorAlert
+          message={error}
+          onRetry={onRetry}
           className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-medium text-red-800"
-          role="alert"
-        >
-          <span className="inline-flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-            {error}
-          </span>
-          <button
-            type="button"
-            onClick={onRetry}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-red-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168AAD]"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Retry</span>
-          </button>
-        </div>
+          buttonClassName="inline-flex items-center gap-1.5 rounded-xl border border-red-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168AAD]"
+          retryIcon={RotateCcw}
+          wrapRetryLabel
+        />
       ) : latest.length === 0 ? (
         <div className="rounded-2xl border border-slate-200/80 bg-white p-8 text-center text-sm text-slate-600 shadow-sm">
           No water issue reports have been logged yet.

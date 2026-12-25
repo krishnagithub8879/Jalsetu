@@ -6,9 +6,7 @@ import {
   useSearchParams,
 } from 'react-router-dom';
 import {
-  AlertCircle,
   Droplets,
-  Loader2,
   Plus,
   RotateCcw,
   Search,
@@ -16,6 +14,9 @@ import {
 import { deleteReport, getReports, updateStatus } from '../api';
 import { useAuth } from '../AuthContext';
 import ConfirmModal from '../components/ConfirmModal';
+import EmptyState from '../components/EmptyState';
+import ErrorAlert from '../components/ErrorAlert';
+import LoadingState from '../components/LoadingState';
 import ReportCard from '../components/ReportCard';
 import Toast from '../components/Toast';
 import { ISSUE_TYPES, REPORT_STATUSES } from '../constants';
@@ -298,63 +299,41 @@ export default function ReportsPage() {
 
       {/* Fetch Error Alert */}
       {error && (
-        <div
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
-          role="alert"
-        >
-          <span className="inline-flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-            {error}
-          </span>
-          <button
-            type="button"
-            className="rounded-lg border border-red-300 bg-white px-3 py-1 text-xs font-semibold text-red-700 transition hover:bg-red-100"
-            onClick={fetchReports}
-          >
-            Retry
-          </button>
-        </div>
+        <ErrorAlert message={error} onRetry={fetchReports} />
       )}
 
       {/* Loading, Empty, or Responsive Card Grid (1 col mobile, 2 on md, 3 on xl) */}
       {loading ? (
-        <div
+        <LoadingState
+          message="Loading water issue reports..."
           className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-6 py-14 text-center shadow-sm"
-          role="status"
-          aria-live="polite"
-        >
-          <Loader2
-            className="h-8 w-8 animate-spin text-[#168AAD]"
-            aria-hidden="true"
-          />
-          <p className="text-sm font-medium text-slate-600">
-            Loading water issue reports...
-          </p>
-        </div>
+        />
       ) : reports.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-6 py-14 text-center shadow-sm">
-          <span className="grid h-12 w-12 place-items-center rounded-full bg-[#168AAD]/10 text-[#123B65]">
-            <Droplets className="h-6 w-6" aria-hidden="true" />
-          </span>
-          <h2 className="text-lg font-bold text-[#172B4D]">
-            No matching reports found
-          </h2>
-          <p className="max-w-md text-sm text-slate-600">
-            {hasActiveFilters
+        <EmptyState
+          className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-6 py-14 text-center shadow-sm"
+          icon={Droplets}
+          iconClassName="grid h-12 w-12 place-items-center rounded-full bg-[#168AAD]/10 text-[#123B65]"
+          title="No matching reports found"
+          titleClassName="text-lg font-bold text-[#172B4D]"
+          message={
+            hasActiveFilters
               ? 'Try adjusting or clearing your status, issue type, or city filters.'
-              : 'There are currently no water issue reports recorded.'}
-          </p>
-          {hasActiveFilters && (
-            <button
-              type="button"
-              className="mt-1 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#123B65] to-[#168AAD] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:from-[#0f3154] hover:to-[#127494]"
-              onClick={clearFilters}
-            >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              Reset Filters
-            </button>
-          )}
-        </div>
+              : 'There are currently no water issue reports recorded.'
+          }
+          messageClassName="max-w-md text-sm text-slate-600"
+          action={
+            hasActiveFilters && (
+              <button
+                type="button"
+                className="mt-1 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#123B65] to-[#168AAD] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:from-[#0f3154] hover:to-[#127494]"
+                onClick={clearFilters}
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                Reset Filters
+              </button>
+            )
+          }
+        />
       ) : (
         <div className="space-y-4">
           <p className="text-sm text-slate-600">

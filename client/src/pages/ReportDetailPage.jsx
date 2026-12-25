@@ -8,7 +8,6 @@ import {
   Droplet,
   Droplets,
   Hash,
-  Loader2,
   MapPin,
   Trash2,
   User,
@@ -16,6 +15,9 @@ import {
 import { deleteReport, getReportById, updateStatus } from '../api';
 import { useAuth } from '../AuthContext';
 import ConfirmModal from '../components/ConfirmModal';
+import EmptyState from '../components/EmptyState';
+import ErrorAlert from '../components/ErrorAlert';
+import LoadingState from '../components/LoadingState';
 import StatusBadge from '../components/StatusBadge';
 import Toast from '../components/Toast';
 import { REPORT_STATUSES } from '../constants';
@@ -135,19 +137,7 @@ export default function ReportDetailPage() {
     return (
       <section className="space-y-5">
         {backLink}
-        <div
-          className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-6 py-16 text-center shadow-sm"
-          role="status"
-          aria-live="polite"
-        >
-          <Loader2
-            className="h-8 w-8 animate-spin text-[#168AAD]"
-            aria-hidden="true"
-          />
-          <p className="text-sm font-medium text-slate-600">
-            Loading water report details...
-          </p>
-        </div>
+        <LoadingState message="Loading water report details..." />
       </section>
     );
   }
@@ -157,22 +147,29 @@ export default function ReportDetailPage() {
     return (
       <section className="space-y-5">
         {backLink}
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-6 py-16 text-center shadow-sm">
-          <span className="grid h-12 w-12 place-items-center rounded-full bg-[#168AAD]/10 text-[#123B65]">
-            <Droplets className="h-6 w-6" aria-hidden="true" />
-          </span>
-          <h1 className="text-xl font-bold text-[#123B65]">Report not found</h1>
-          <p className="max-w-md text-sm text-slate-600">
-            The water issue report you are looking for does not exist or may
-            have been removed.
-          </p>
-          <Link
-            to="/reports"
-            className="mt-2 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#123B65] to-[#168AAD] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-[#0f3154] hover:to-[#127494] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168AAD]"
-          >
-            Back to Reports
-          </Link>
-        </div>
+        <EmptyState
+          className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-6 py-16 text-center shadow-sm"
+          icon={Droplets}
+          iconClassName="grid h-12 w-12 place-items-center rounded-full bg-[#168AAD]/10 text-[#123B65]"
+          title="Report not found"
+          titleTag="h1"
+          titleClassName="text-xl font-bold text-[#123B65]"
+          message={
+            <>
+              The water issue report you are looking for does not exist or may
+              have been removed.
+            </>
+          }
+          messageClassName="max-w-md text-sm text-slate-600"
+          action={
+            <Link
+              to="/reports"
+              className="mt-2 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#123B65] to-[#168AAD] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-[#0f3154] hover:to-[#127494] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168AAD]"
+            >
+              Back to Reports
+            </Link>
+          }
+        />
       </section>
     );
   }
@@ -182,30 +179,27 @@ export default function ReportDetailPage() {
     return (
       <section className="space-y-5">
         {backLink}
-        <div
+        <ErrorAlert
+          message={error || 'Unable to load this report.'}
           className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-medium text-red-800"
-          role="alert"
-        >
-          <span className="inline-flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-            {error || 'Unable to load this report.'}
-          </span>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={fetchReport}
-              className="rounded-lg border border-red-300 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100"
-            >
-              Retry
-            </button>
-            <Link
-              to="/reports"
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#123B65] transition hover:bg-[#F4F8FB]"
-            >
-              Back to Reports
-            </Link>
-          </div>
-        </div>
+          actions={
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={fetchReport}
+                className="rounded-lg border border-red-300 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100"
+              >
+                Retry
+              </button>
+              <Link
+                to="/reports"
+                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#123B65] transition hover:bg-[#F4F8FB]"
+              >
+                Back to Reports
+              </Link>
+            </div>
+          }
+        />
       </section>
     );
   }

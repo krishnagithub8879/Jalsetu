@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   ClipboardList,
   Clock,
-  Loader2,
   MapPin,
   PieChart as PieChartIcon,
 } from 'lucide-react';
@@ -24,6 +23,10 @@ import {
   YAxis,
 } from 'recharts';
 import { getReports, getStats } from '../api';
+import EmptyState from '../components/EmptyState';
+import ErrorAlert from '../components/ErrorAlert';
+import LoadingState from '../components/LoadingState';
+import StatCard from '../components/StatCard';
 import StatusBadge from '../components/StatusBadge';
 import { formatDate } from '../utils/formatters';
 
@@ -72,52 +75,33 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <section className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-6 py-16 text-center shadow-sm">
-        <Loader2
-          className="h-8 w-8 animate-spin text-[#168AAD]"
-          aria-hidden="true"
-        />
-        <p className="text-sm font-medium text-slate-600">
-          Loading water statistics...
-        </p>
-      </section>
+      <LoadingState message="Loading water statistics..." />
     );
   }
 
   if (error) {
     return (
       <section>
-        <div
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
-          role="alert"
-        >
-          <span className="inline-flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-            {error}
-          </span>
-          <button
-            type="button"
-            className="rounded-lg border border-red-300 bg-white px-3 py-1 text-xs font-semibold text-red-700 transition hover:bg-red-100"
-            onClick={fetchDashboardData}
-          >
-            Retry
-          </button>
-        </div>
+        <ErrorAlert message={error} onRetry={fetchDashboardData} />
       </section>
     );
   }
 
   if (!stats || stats.total === 0) {
     return (
-      <section className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-slate-200/80 bg-white px-6 py-16 text-center shadow-sm">
-        <h1 className="text-xl font-bold text-[#123B65]">
-          No Report Data Yet
-        </h1>
-        <p className="max-w-md text-sm text-slate-600">
-          Once water issues are reported, live summary metrics and charts will
-          appear here.
-        </p>
-      </section>
+      <EmptyState
+        className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-slate-200/80 bg-white px-6 py-16 text-center shadow-sm"
+        title="No Report Data Yet"
+        titleTag="h1"
+        titleClassName="text-xl font-bold text-[#123B65]"
+        message={
+          <>
+            Once water issues are reported, live summary metrics and charts will
+            appear here.
+          </>
+        }
+        messageClassName="max-w-md text-sm text-slate-600"
+      />
     );
   }
 
@@ -174,26 +158,15 @@ export default function DashboardPage() {
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {summaryCards.map(
           ({ label, value, hint, borderClass, iconBg, Icon }) => (
-            <div
+            <StatCard
               key={label}
-              className={`flex flex-col gap-1.5 rounded-2xl border border-slate-200/80 border-t-4 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:gap-2 sm:p-5 ${borderClass}`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 sm:text-xs">
-                  {label}
-                </span>
-                <span
-                  className={`rounded-lg p-1.5 ${iconBg}`}
-                  aria-hidden="true"
-                >
-                  <Icon className="h-4 w-4" />
-                </span>
-              </div>
-              <strong className="text-2xl font-extrabold text-[#172B4D] sm:text-3xl">
-                {value}
-              </strong>
-              <span className="text-xs text-slate-500">{hint}</span>
-            </div>
+              label={label}
+              value={value}
+              hint={hint}
+              borderClass={borderClass}
+              iconBg={iconBg}
+              Icon={Icon}
+            />
           )
         )}
       </div>

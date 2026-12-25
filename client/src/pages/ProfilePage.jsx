@@ -17,7 +17,9 @@ import {
 } from 'lucide-react';
 import { getMyProfile, getReports, getStats, updateProfile } from '../api';
 import { useAuth } from '../AuthContext';
+import ErrorAlert from '../components/ErrorAlert';
 import FormField, { getControlClasses } from '../components/FormField';
+import StatCard from '../components/StatCard';
 import StatusBadge from '../components/StatusBadge';
 import Toast from '../components/Toast';
 import { formatDate, getInitials } from '../utils/formatters';
@@ -130,23 +132,13 @@ export default function ProfilePage() {
   if (error) {
     return (
       <section>
-        <div
+        <ErrorAlert
+          message={error}
+          onRetry={loadProfileData}
           className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-medium text-red-800"
-          role="alert"
-        >
-          <span className="inline-flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-            {error}
-          </span>
-          <button
-            type="button"
-            onClick={loadProfileData}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-red-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168AAD]"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            Retry
-          </button>
-        </div>
+          buttonClassName="inline-flex items-center gap-1.5 rounded-xl border border-red-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168AAD]"
+          retryIcon={RotateCcw}
+        />
       </section>
     );
   }
@@ -268,23 +260,15 @@ export default function ProfilePage() {
         }`}
       >
         {statCards.map(({ label, value, hint, borderClass, iconBg, Icon }) => (
-          <div
+          <StatCard
             key={label}
-            className={`flex flex-col gap-1.5 rounded-2xl border border-slate-200/80 border-t-4 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:gap-2 sm:p-5 ${borderClass}`}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 sm:text-xs">
-                {label}
-              </span>
-              <span className={`rounded-lg p-1.5 ${iconBg}`} aria-hidden="true">
-                <Icon className="h-4 w-4" />
-              </span>
-            </div>
-            <strong className="text-2xl font-extrabold text-[#172B4D] sm:text-3xl">
-              {value}
-            </strong>
-            <span className="text-xs text-slate-500">{hint}</span>
-          </div>
+            label={label}
+            value={value}
+            hint={hint}
+            borderClass={borderClass}
+            iconBg={iconBg}
+            Icon={Icon}
+          />
         ))}
       </div>
 
