@@ -147,7 +147,15 @@ export default function LatestReports({ reports, loading, error, onRetry }) {
                     {report.title}
                   </h3>
 
-                  <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
+                  <p
+                    className="flex-1 text-sm leading-relaxed text-slate-600"
+                    style={{
+                      display: '-webkit-box',
+                      WebkitLineClamp: 3,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
+                    }}
+                  >
                     {report.description}
                   </p>
 

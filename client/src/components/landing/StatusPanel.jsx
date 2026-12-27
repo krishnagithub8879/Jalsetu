@@ -10,7 +10,7 @@ export default function StatusPanel({ stats, loading, error, onRetry }) {
 
   return (
     <div className="h-full rounded-3xl border border-white/60 bg-white/25 p-5 text-white shadow-2xl backdrop-blur-xl sm:p-6">
-      <div className="flex items-center justify-between gap-3 border-b border-white/20 pb-4">
+      <div className="flex items-center justify-between gap-3 pb-4">
         <div className="flex items-center gap-2.5">
           <span className="grid h-10 w-10 place-items-center rounded-2xl bg-white/20">
             <Waves className="h-5 w-5" aria-hidden="true" />
