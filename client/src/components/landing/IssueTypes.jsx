@@ -1,4 +1,4 @@
-// Purpose: Displays live issue categories as reusable cards with filter links.
+// Purpose: Displays colourful live issue categories as reusable filter cards.
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -18,6 +18,7 @@ const ISSUE_TYPE_CARDS = [
     description: 'Muddy, discoloured, foul-smelling, or unsafe tap water.',
     Icon: AlertTriangle,
     iconStyle: 'bg-red-50 text-red-600',
+    glowClass: 'bg-red-200/50',
     spanClass: 'lg:col-span-2',
   },
   {
@@ -27,6 +28,7 @@ const ISSUE_TYPE_CARDS = [
     description: 'Complete municipal water cut-off or missed supply schedules.',
     Icon: Ban,
     iconStyle: 'bg-amber-50 text-amber-700',
+    glowClass: 'bg-amber-200/50',
     spanClass: '',
   },
   {
@@ -36,6 +38,7 @@ const ISSUE_TYPE_CARDS = [
     description: 'Burst mains, leaking valves, or water wasting onto streets.',
     Icon: Wrench,
     iconStyle: 'bg-[#168AAD]/10 text-[#168AAD]',
+    glowClass: 'bg-[#168AAD]/20',
     spanClass: '',
   },
   {
@@ -45,6 +48,7 @@ const ISSUE_TYPE_CARDS = [
     description: 'Weak water flow unable to reach household taps or tanks.',
     Icon: Gauge,
     iconStyle: 'bg-[#123B65]/10 text-[#123B65]',
+    glowClass: 'bg-slate-200/70',
     spanClass: '',
   },
   {
@@ -54,6 +58,7 @@ const ISSUE_TYPE_CARDS = [
     description: 'Damaged meter covers, drainage risks, or other water issues.',
     Icon: HelpCircle,
     iconStyle: 'bg-[#48B8A0]/20 text-[#123B65]',
+    glowClass: 'bg-[#48B8A0]/30',
     spanClass: '',
   },
 ];
@@ -72,19 +77,19 @@ export default function IssueTypes({
   const showCounts = !statsLoading && !statsError && Boolean(stats);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
       <div className="mb-8 grid gap-4 md:grid-cols-2 md:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#168AAD]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#168AAD]">
             01 — WHAT YOU CAN REPORT
           </p>
-          <h2 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight text-[#123B65] sm:text-4xl">
+          <h2 className="mt-3 text-4xl font-black leading-[1.02] tracking-tight text-[#123B65] sm:text-5xl">
             <span className="block">Every water problem</span>
             <span className="block">deserves a record.</span>
           </h2>
         </div>
 
-        <p className="max-w-md text-sm leading-relaxed text-slate-600 md:justify-self-end sm:text-base">
+        <p className="max-w-md text-base leading-relaxed text-slate-600 md:justify-self-end sm:text-lg">
           Choose a category below to filter active and resolved neighbourhood
           reports across cities.
         </p>
@@ -92,11 +97,12 @@ export default function IssueTypes({
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {ISSUE_TYPE_CARDS.map(
-          ({ number, eyebrow, type, description, Icon, iconStyle, spanClass }) => (
+          ({ number, eyebrow, type, description, Icon, iconStyle, glowClass, spanClass }) => (
             <Card
               key={type}
-              className={`flex flex-col justify-between gap-5 p-6 transition duration-200 hover:-translate-y-1 hover:border-[#168AAD]/50 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${spanClass}`}
+              className={`group relative min-h-[290px] overflow-hidden border-slate-200/80 p-6 transition duration-200 hover:-translate-y-1 hover:border-[#168AAD]/40 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7 ${spanClass}`}
             >
+              <div className={`pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full blur-2xl transition-opacity duration-200 group-hover:opacity-100 motion-reduce:transition-none ${glowClass}`} aria-hidden="true" />
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
@@ -112,14 +118,14 @@ export default function IssueTypes({
                   </div>
 
                   <span
-                    className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${iconStyle}`}
+                    className={`grid h-16 w-16 shrink-0 place-items-center rounded-2xl ${iconStyle}`}
                   >
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                    <Icon className="h-8 w-8" aria-hidden="true" />
                   </span>
                 </div>
 
                 <div className="space-y-1.5">
-                  <h3 className="text-lg font-bold tracking-tight text-[#123B65]">
+                  <h3 className="text-xl font-extrabold tracking-tight text-[#123B65]">
                     {type}
                   </h3>
                   <p className="text-sm leading-relaxed text-slate-600">
@@ -136,7 +142,7 @@ export default function IssueTypes({
                   View reports
                 </Link>
 
-                <Badge variant="secondary">
+                <Badge variant="secondary" className="whitespace-nowrap">
                   {showCounts
                     ? `${countsByType[type] ?? 0} ${(countsByType[type] ?? 0) === 1 ? 'report' : 'reports'}`
                     : '—'}

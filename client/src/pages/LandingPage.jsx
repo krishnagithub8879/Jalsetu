@@ -58,6 +58,10 @@ export default function LandingPage() {
     loadReports();
   }, [loadStats, loadReports]);
 
+  const latestReport = [...reports]
+    .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+    [0];
+
   return (
     <div className="flex min-h-screen flex-col bg-[#F4F8FB] font-sans text-[#172B4D]">
       <LandingHeader />
@@ -69,6 +73,8 @@ export default function LandingPage() {
             statsLoading={statsLoading}
             statsError={statsError}
             onRetryStats={loadStats}
+            latestReport={latestReport}
+            reportsLoading={reportsLoading}
           />
         </BlurFade>
         <BlurFade delay={0.04}>

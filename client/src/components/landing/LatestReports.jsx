@@ -1,4 +1,4 @@
-// Purpose: Shows the newest public reports in cards with status-colored edges.
+// Purpose: Shows the newest real reports in bold cards with status-colored edges.
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -56,13 +56,13 @@ export default function LatestReports({ reports, loading, error, onRetry }) {
     .slice(0, 3);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#168AAD]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#168AAD]">
             02 — FRESH FROM THE FIELD
           </p>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#123B65] sm:text-4xl">
+          <h2 className="mt-3 text-4xl font-black leading-[1.02] tracking-tight text-[#123B65] sm:text-5xl">
             Issues being tracked right now.
           </h2>
         </div>
@@ -83,7 +83,7 @@ export default function LatestReports({ reports, loading, error, onRetry }) {
           aria-label="Loading latest reports"
         >
           {[0, 1, 2].map((index) => (
-            <Card key={index} className="overflow-hidden">
+            <Card key={index} className="min-h-[350px] overflow-hidden">
               <Skeleton className="h-1 rounded-none" />
               <div className="space-y-3 p-5">
                 <Skeleton className="h-16 w-full rounded-xl" />
@@ -118,7 +118,7 @@ export default function LatestReports({ reports, loading, error, onRetry }) {
             return (
               <Card
                 key={report.id}
-                className="flex h-full flex-col overflow-hidden transition duration-200 hover:-translate-y-1 hover:border-[#168AAD]/50 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="flex h-full min-h-[350px] flex-col overflow-hidden transition duration-200 hover:-translate-y-1 hover:border-[#168AAD]/50 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <div className={`h-1 ${edgeClass}`} aria-hidden="true" />
 
