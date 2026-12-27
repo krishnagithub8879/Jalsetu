@@ -3,6 +3,7 @@ import { CalendarDays, MapPin, Percent } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import StatusBadge from '../StatusBadge';
 import { Skeleton } from '../ui/skeleton';
+import { formatDate } from '../../utils/formatters';
 import StatusPanel from './StatusPanel';
 
 function FloatingCard({ children, className, duration = 5.5, delay = 0 }) {
@@ -37,7 +38,7 @@ export default function HeroFloatStack({
   const resolvedShare = total > 0 ? Math.round((resolved / total) * 100) : 0;
 
   return (
-    <div className="mx-auto grid min-h-[380px] w-full max-w-xl gap-4 md:min-h-[500px] md:grid-cols-[minmax(0,1.2fr)_minmax(210px,0.8fr)] md:grid-rows-[1fr_1fr]">
+    <div className="mx-auto grid w-full max-w-xl items-start gap-4 md:grid-cols-[minmax(0,1.2fr)_minmax(210px,0.8fr)]">
       <FloatingCard className="relative z-20 md:row-span-2" duration={5.8}>
         <StatusPanel
           stats={stats}
@@ -52,7 +53,7 @@ export default function HeroFloatStack({
         duration={6.4}
         delay={0.7}
       >
-        <div className="h-full rounded-3xl border border-white/60 bg-white/25 p-5 text-white shadow-2xl backdrop-blur-xl">
+        <div className="rounded-3xl border border-white/60 bg-white/25 p-5 text-white shadow-2xl backdrop-blur-xl">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/20">
@@ -83,7 +84,7 @@ export default function HeroFloatStack({
         duration={6.9}
         delay={1.1}
       >
-        <div className="h-full rounded-3xl border border-white/60 bg-white/25 p-5 text-white shadow-2xl backdrop-blur-xl">
+        <div className="rounded-3xl border border-white/60 bg-white/25 p-5 text-white shadow-2xl backdrop-blur-xl">
           <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white">
             Latest report
           </p>
@@ -104,7 +105,7 @@ export default function HeroFloatStack({
                 </span>
                 <span className="inline-flex items-center gap-1 text-white/90">
                   <CalendarDays className="h-3.5 w-3.5 text-white" aria-hidden="true" />
-                  {latestReport.date}
+                  {formatDate(latestReport.date)}
                 </span>
               </div>
               <div className="mt-4">
