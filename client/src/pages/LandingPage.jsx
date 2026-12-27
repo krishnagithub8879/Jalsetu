@@ -9,7 +9,6 @@ import IssueTypes from '../components/landing/IssueTypes';
 import LandingFooter from '../components/landing/LandingFooter';
 import LandingHeader from '../components/landing/LandingHeader';
 import LatestReports from '../components/landing/LatestReports';
-import SdgSection from '../components/landing/SdgSection';
 
 /**
  * Public landing page rendered at "/" outside the sidebar app shell.
@@ -95,9 +94,6 @@ export default function LandingPage() {
             error={reportsError}
             onRetry={loadReports}
           />
-        </BlurFade>
-        <BlurFade delay={0.08}>
-          <SdgSection />
         </BlurFade>
         <BlurFade delay={0.08}>
           <FinalCta />

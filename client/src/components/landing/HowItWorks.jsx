@@ -31,18 +31,24 @@ const STEPS = [
 export default function HowItWorks() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20" aria-label="How JalSetu works">
-      <div className="mb-10 max-w-2xl">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#168AAD]">
-          HOW JALSETU WORKS
-        </p>
-        <h2 className="mt-3 text-4xl font-black leading-[1.02] tracking-tight text-[#123B65] sm:text-5xl">
-          From first signal to
-          <span className="block text-[#168AAD]">visible resolution.</span>
-        </h2>
-        <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          One clear record keeps citizens informed and gives water teams a shared
-          view of the work still to be done.
-        </p>
+      <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-2xl">
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#168AAD]">
+            HOW JALSETU WORKS
+          </p>
+          <h2 className="mt-3 text-4xl font-black leading-[1.02] tracking-tight text-[#123B65] sm:text-5xl">
+            From first signal to
+            <span className="block text-[#168AAD]">visible resolution.</span>
+          </h2>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            One clear record keeps citizens informed and gives water teams a shared
+            view of the work still to be done.
+          </p>
+        </div>
+
+        <Button asChild size="lg" className="self-start shadow-sm hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 md:self-auto">
+          <Link to="/new">Start reporting</Link>
+        </Button>
       </div>
 
       <div className="relative grid gap-5 md:grid-cols-3 md:gap-6">
@@ -53,7 +59,7 @@ export default function HowItWorks() {
             className="relative z-10 min-h-[270px] border-slate-200/80 p-6 transition duration-200 hover:-translate-y-1 hover:border-[#168AAD]/40 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7"
           >
             <div className="flex items-start justify-between gap-4">
-              <span className="text-6xl font-black leading-none tracking-[-0.08em] text-[#123B65]/10">
+              <span className="text-6xl font-black leading-none tracking-[-0.08em] text-[#168AAD]/60">
                 {number}
               </span>
               <span className={`grid h-14 w-14 place-items-center rounded-2xl ${iconClass}`}>
@@ -70,11 +76,6 @@ export default function HowItWorks() {
         ))}
       </div>
 
-      <div className="mt-8">
-        <Button asChild size="lg" className="shadow-sm hover:-translate-y-0.5 motion-reduce:hover:translate-y-0">
-          <Link to="/new">Start reporting</Link>
-        </Button>
-      </div>
     </section>
   );
 }

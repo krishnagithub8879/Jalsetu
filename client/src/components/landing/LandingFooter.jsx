@@ -92,9 +92,8 @@ export default function LandingFooter() {
           </div>
         </div>
 
-        {/* Bottom SDG alignment row */}
         <div className="mt-8 border-t border-slate-100 pt-6 text-xs text-slate-500">
-          Aligned with UN SDG 6: Clean Water &amp; Sanitation
+          Citizen water issue reporting and tracking.
         </div>
       </div>
     </footer>

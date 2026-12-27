@@ -100,10 +100,10 @@ export default function IssueTypes({
           ({ number, eyebrow, type, description, Icon, iconStyle, glowClass, spanClass }) => (
             <Card
               key={type}
-              className={`group relative min-h-[290px] overflow-hidden border-slate-200/80 p-6 transition duration-200 hover:-translate-y-1 hover:border-[#168AAD]/40 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7 ${spanClass}`}
+              className={`group relative flex min-h-[250px] flex-col overflow-hidden border-slate-200/80 p-5 transition duration-200 hover:-translate-y-1 hover:border-[#168AAD]/40 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6 ${spanClass}`}
             >
               <div className={`pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full blur-2xl transition-opacity duration-200 group-hover:opacity-100 motion-reduce:transition-none ${glowClass}`} aria-hidden="true" />
-              <div className="space-y-4">
+              <div className="flex flex-1 flex-col gap-4">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <Badge
@@ -134,7 +134,7 @@ export default function IssueTypes({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+              <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
                 <Link
                   to={`/reports?type=${encodeURIComponent(type)}`}
                   className="text-xs font-bold text-[#168AAD] underline-offset-4 transition hover:text-[#123B65] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168AAD] motion-reduce:transition-none"

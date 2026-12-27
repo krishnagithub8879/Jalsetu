@@ -56,7 +56,7 @@ export default function LatestReports({ reports, loading, error, onRetry }) {
     .slice(0, 3);
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+    <section className="mx-auto max-w-7xl px-4 pb-8 pt-14 sm:px-6 sm:pb-10 sm:pt-20">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#168AAD]">
@@ -83,7 +83,7 @@ export default function LatestReports({ reports, loading, error, onRetry }) {
           aria-label="Loading latest reports"
         >
           {[0, 1, 2].map((index) => (
-            <Card key={index} className="min-h-[350px] overflow-hidden">
+            <Card key={index} className="h-[360px] overflow-hidden">
               <Skeleton className="h-1 rounded-none" />
               <div className="space-y-3 p-5">
                 <Skeleton className="h-16 w-full rounded-xl" />
@@ -118,7 +118,7 @@ export default function LatestReports({ reports, loading, error, onRetry }) {
             return (
               <Card
                 key={report.id}
-                className="flex h-full min-h-[350px] flex-col overflow-hidden transition duration-200 hover:-translate-y-1 hover:border-[#168AAD]/50 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="flex h-[360px] flex-col overflow-hidden transition duration-200 hover:-translate-y-1 hover:border-[#168AAD]/50 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <div className={`h-1 ${edgeClass}`} aria-hidden="true" />
 
@@ -147,7 +147,7 @@ export default function LatestReports({ reports, loading, error, onRetry }) {
                     {report.title}
                   </h3>
 
-                  <p className="line-clamp-2 flex-1 text-sm leading-relaxed text-slate-600">
+                  <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
                     {report.description}
                   </p>
 

@@ -9,20 +9,20 @@ export default function StatusPanel({ stats, loading, error, onRetry }) {
   const resolved = stats?.resolved ?? 0;
 
   return (
-    <div className="rounded-3xl border border-white/40 bg-white/20 p-5 text-white shadow-2xl backdrop-blur-xl sm:p-6">
+    <div className="h-full rounded-3xl border border-white/60 bg-white/25 p-5 text-white shadow-2xl backdrop-blur-xl sm:p-6">
       <div className="flex items-center justify-between gap-3 border-b border-white/20 pb-4">
         <div className="flex items-center gap-2.5">
           <span className="grid h-10 w-10 place-items-center rounded-2xl bg-white/20">
             <Waves className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-white/70">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white">
               Live overview
             </p>
             <p className="text-base font-black">Water status board</p>
           </div>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
           <span className="h-1.5 w-1.5 rounded-full bg-[#48B8A0] motion-safe:animate-pulse" aria-hidden="true" />
           Live
         </span>
@@ -34,12 +34,12 @@ export default function StatusPanel({ stats, loading, error, onRetry }) {
 
       <div className="mt-5 grid grid-cols-3 gap-2">
         {[
-          ['Reported', reported, 'text-red-100'],
-          ['In Progress', inProgress, 'text-amber-100'],
-          ['Resolved', resolved, 'text-emerald-100'],
-        ].map(([label, value, labelClass]) => (
+          ['Reported', reported],
+          ['In Progress', inProgress],
+          ['Resolved', resolved],
+        ].map(([label, value]) => (
           <div key={label} className="rounded-2xl border border-white/15 bg-white/10 px-2 py-3 text-center">
-            <p className={`text-[9px] font-extrabold uppercase tracking-wide ${labelClass}`}>
+            <p className="text-[11px] font-extrabold uppercase tracking-wide text-white">
               {label}
             </p>
             <p className="mt-1 text-2xl font-black">

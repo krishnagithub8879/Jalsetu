@@ -35,13 +35,13 @@ export default function Hero({
             <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-white/90 backdrop-blur-sm">
               <span className="h-2 w-2 rounded-full bg-[#48B8A0] motion-safe:animate-pulse" aria-hidden="true" />
               <span className="text-[11px] font-extrabold uppercase tracking-[0.16em]">
-                Live · SDG 6 · Clean water and sanitation
+                Live · Clean water reporting
               </span>
             </div>
 
             <h1 className="mt-7 max-w-4xl text-5xl font-black leading-[0.98] tracking-[-0.04em] text-white sm:text-6xl lg:text-7xl">
               <span className="block">Report water problems.</span>
-              <span className="mt-3 block bg-gradient-to-r from-[#48B8A0] via-white to-[#48B8A0] bg-clip-text text-transparent">
+              <span className="mt-3 block bg-gradient-to-r from-[#A7F3D0] via-white to-white bg-clip-text text-transparent">
                 Track them until they are solved.
               </span>
             </h1>
@@ -70,7 +70,7 @@ export default function Hero({
               </Button>
             </div>
 
-            <p className="mt-7 text-xs font-bold uppercase tracking-[0.14em] text-white/65">
+            <p className="mt-4 text-sm font-medium tracking-normal text-white/85">
               Built for citizens. Designed for accountability.
             </p>
           </div>
