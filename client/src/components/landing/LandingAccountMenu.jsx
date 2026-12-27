@@ -2,7 +2,6 @@
 import { Link } from 'react-router-dom';
 import {
   BarChart3,
-  ChevronDown,
   FolderHeart,
   LogOut,
   User,
@@ -42,12 +41,6 @@ export default function LandingAccountMenu({
           {initials}
         </span>
         <span className="hidden md:inline">{firstName}</span>
-        <ChevronDown
-          className={`h-4 w-4 text-slate-500 transition-transform duration-150 motion-reduce:transition-none ${
-            dropdownOpen ? 'rotate-180' : ''
-          }`}
-          aria-hidden="true"
-        />
       </button>
 
       {dropdownOpen && (

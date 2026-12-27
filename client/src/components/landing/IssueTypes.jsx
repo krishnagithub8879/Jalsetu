@@ -1,4 +1,4 @@
-// Purpose: Displays supported water issue categories and their counts.
+// Purpose: Displays live issue categories as reusable cards with filter links.
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -7,8 +7,9 @@ import {
   HelpCircle,
   Wrench,
 } from 'lucide-react';
+import { Badge } from '../ui/badge';
+import { Card } from '../ui/card';
 
-// Five numbered water issue categories matching the shared issue constants.
 const ISSUE_TYPE_CARDS = [
   {
     number: '01',
@@ -57,10 +58,6 @@ const ISSUE_TYPE_CARDS = [
   },
 ];
 
-/**
- * Section 01: Grid of five numbered water issue category cards.
- * Shows live per-category report counts computed from getReports().
- */
 export default function IssueTypes({
   stats,
   statsLoading,
@@ -76,7 +73,6 @@ export default function IssueTypes({
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-      {/* Section top: eyebrow + two-line heading on left, short paragraph on right */}
       <div className="mb-8 grid gap-4 md:grid-cols-2 md:items-end">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#168AAD]">
@@ -94,65 +90,60 @@ export default function IssueTypes({
         </p>
       </div>
 
-      {/* 5 numbered cards; first card spans two columns on desktop */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {ISSUE_TYPE_CARDS.map(
-          ({ number, eyebrow, type, description, Icon, iconStyle, spanClass }) => {
-            return (
-              <div
-                key={type}
-                className={`flex flex-col justify-between gap-5 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-[#168AAD]/50 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${spanClass}`}
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-xs font-extrabold tracking-[0.16em] text-[#48B8A0]">
-                        {number}
-                      </span>
-                      <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                        {eyebrow}
-                      </span>
-                    </div>
-
-                    <span
-                      className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${iconStyle}`}
+          ({ number, eyebrow, type, description, Icon, iconStyle, spanClass }) => (
+            <Card
+              key={type}
+              className={`flex flex-col justify-between gap-5 p-6 transition duration-200 hover:-translate-y-1 hover:border-[#168AAD]/50 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${spanClass}`}
+            >
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <Badge
+                      variant="outline"
+                      className="border-[#48B8A0]/40 px-2 text-[#48B8A0]"
                     >
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+                      {number}
+                    </Badge>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                      {eyebrow}
                     </span>
                   </div>
 
-                  <div className="space-y-1.5">
-                    <h3 className="text-lg font-bold tracking-tight text-[#123B65]">
-                      {type}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-slate-600">
-                      {description}
-                    </p>
-                  </div>
+                  <span
+                    className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${iconStyle}`}
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
-                  <Link
-                    to={`/reports?type=${encodeURIComponent(type)}`}
-                    className="text-xs font-bold text-[#168AAD] underline-offset-4 transition hover:text-[#123B65] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168AAD]"
-                  >
-                    View reports
-                  </Link>
-
-                  {showCounts ? (
-                    <span className="rounded-full bg-[#F4F8FB] px-2.5 py-1 text-[11px] font-semibold text-[#172B4D]">
-                      {countsByType[type] ?? 0}{' '}
-                      {(countsByType[type] ?? 0) === 1 ? 'report' : 'reports'}
-                    </span>
-                  ) : (
-                    <span className="rounded-full bg-[#F4F8FB] px-2.5 py-1 text-[11px] font-semibold text-[#172B4D]">
-                      —
-                    </span>
-                  )}
+                <div className="space-y-1.5">
+                  <h3 className="text-lg font-bold tracking-tight text-[#123B65]">
+                    {type}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-slate-600">
+                    {description}
+                  </p>
                 </div>
               </div>
-            );
-          }
+
+              <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                <Link
+                  to={`/reports?type=${encodeURIComponent(type)}`}
+                  className="text-xs font-bold text-[#168AAD] underline-offset-4 transition hover:text-[#123B65] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168AAD] motion-reduce:transition-none"
+                >
+                  View reports
+                </Link>
+
+                <Badge variant="secondary">
+                  {showCounts
+                    ? `${countsByType[type] ?? 0} ${(countsByType[type] ?? 0) === 1 ? 'report' : 'reports'}`
+                    : '—'}
+                </Badge>
+              </div>
+            </Card>
+          )
         )}
       </div>
 

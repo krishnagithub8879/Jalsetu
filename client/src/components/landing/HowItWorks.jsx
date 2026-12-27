@@ -1,5 +1,6 @@
 // Purpose: Explains the three-step water issue reporting process.
 import { Link } from 'react-router-dom';
+import { Button } from '../ui/button';
 
 /**
  * Dark navy feature banner explaining the 3-step JalSetu workflow
@@ -8,7 +9,7 @@ import { Link } from 'react-router-dom';
 export default function HowItWorks() {
   return (
     <section
-      className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12"
+      className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14"
       aria-label="How JalSetu works"
     >
       <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-[#123B65] via-[#123B65] to-[#168AAD]/90 p-6 text-white shadow-md sm:p-10 lg:p-12">
@@ -31,12 +32,14 @@ export default function HowItWorks() {
             </p>
 
             <div>
-              <Link
-                to="/new"
-                className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#123B65] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#F4F8FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              <Button
+                asChild
+                size="lg"
+                variant="secondary"
+                className="bg-white font-bold text-[#123B65] shadow-sm hover:-translate-y-0.5 hover:bg-[#F4F8FB] motion-reduce:hover:translate-y-0"
               >
-                Start reporting
-              </Link>
+                <Link to="/new">Start reporting</Link>
+              </Button>
             </div>
 
             {/* Stage row joined by thin lines */}

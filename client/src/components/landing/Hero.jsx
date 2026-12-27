@@ -1,5 +1,6 @@
 // Purpose: Renders the landing page hero section and primary action.
 import { Link } from 'react-router-dom';
+import { Button } from '../ui/button';
 import StatusPanel from './StatusPanel';
 
 /**
@@ -9,8 +10,8 @@ import StatusPanel from './StatusPanel';
  */
 export default function Hero({ stats, statsLoading, statsError, onRetryStats }) {
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-8 pt-10 sm:px-6 sm:pb-12 sm:pt-16">
-      <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
         {/* Left: Editorial copy and action buttons */}
         <div className="space-y-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3.5 py-1.5 shadow-sm">
@@ -37,19 +38,18 @@ export default function Hero({ stats, statsLoading, statsError, onRetryStats }) 
           </p>
 
           <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
-            <Link
-              to="/new"
-              className="inline-flex items-center justify-center rounded-xl bg-[#123B65] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#0f3154] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168AAD] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-            >
-              Report an Issue
-            </Link>
+            <Button asChild size="lg" className="shadow-sm hover:-translate-y-0.5 motion-reduce:hover:translate-y-0">
+              <Link to="/new">Report an Issue</Link>
+            </Button>
 
-            <Link
-              to="/reports"
-              className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#172B4D] underline-offset-4 transition hover:-translate-y-0.5 hover:border-[#168AAD] hover:text-[#123B65] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168AAD] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="shadow-sm hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
             >
-              Browse reports
-            </Link>
+              <Link to="/reports">Browse reports</Link>
+            </Button>
           </div>
 
           <p className="text-xs font-semibold tracking-wide text-slate-500">

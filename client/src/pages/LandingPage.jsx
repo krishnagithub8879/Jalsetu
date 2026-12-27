@@ -1,6 +1,7 @@
 // Purpose: Loads and composes the public landing page sections.
 import { useCallback, useEffect, useState } from 'react';
 import { getReports, getStats } from '../api';
+import BlurFade from '../components/ui/BlurFade';
 import FinalCta from '../components/landing/FinalCta';
 import Hero from '../components/landing/Hero';
 import HowItWorks from '../components/landing/HowItWorks';
@@ -62,27 +63,39 @@ export default function LandingPage() {
       <LandingHeader />
 
       <main className="flex-1">
-        <Hero
-          stats={stats}
-          statsLoading={statsLoading}
-          statsError={statsError}
-          onRetryStats={loadStats}
-        />
-        <HowItWorks />
-        <IssueTypes
-          stats={stats}
-          statsLoading={statsLoading}
-          statsError={statsError}
-          onRetryStats={loadStats}
-        />
-        <LatestReports
-          reports={reports}
-          loading={reportsLoading}
-          error={reportsError}
-          onRetry={loadReports}
-        />
-        <SdgSection />
-        <FinalCta />
+        <BlurFade>
+          <Hero
+            stats={stats}
+            statsLoading={statsLoading}
+            statsError={statsError}
+            onRetryStats={loadStats}
+          />
+        </BlurFade>
+        <BlurFade delay={0.04}>
+          <HowItWorks />
+        </BlurFade>
+        <BlurFade delay={0.08}>
+          <IssueTypes
+            stats={stats}
+            statsLoading={statsLoading}
+            statsError={statsError}
+            onRetryStats={loadStats}
+          />
+        </BlurFade>
+        <BlurFade delay={0.08}>
+          <LatestReports
+            reports={reports}
+            loading={reportsLoading}
+            error={reportsError}
+            onRetry={loadReports}
+          />
+        </BlurFade>
+        <BlurFade delay={0.08}>
+          <SdgSection />
+        </BlurFade>
+        <BlurFade delay={0.08}>
+          <FinalCta />
+        </BlurFade>
       </main>
 
       <LandingFooter />
