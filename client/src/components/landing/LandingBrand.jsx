@@ -21,7 +21,7 @@ export default function LandingBrand({ onClose, focusRing }) {
             JalSetu
           </span>
           <span className="hidden text-[11px] font-medium tracking-wider text-[#168AAD] sm:block">
-            SDG 6 WATCH
+            WATER WATCH
           </span>
         </span>
       </Link>

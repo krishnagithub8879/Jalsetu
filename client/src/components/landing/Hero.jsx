@@ -1,86 +1,104 @@
-// Purpose: Renders the landing page hero section and primary action.
+// Purpose: Renders the bold water-themed hero and its real-data status stack.
 import { Link } from 'react-router-dom';
-import StatusPanel from './StatusPanel';
+import { Button } from '../ui/button';
+import HeroFloatStack from './HeroFloatStack';
+import StatsStrip from './StatsStrip';
 
-/**
- * Two-column editorial hero section with live SDG 6 eyebrow,
- * two-line display headline, action buttons, StatusPanel visual,
- * and a keyword strip below.
- */
-export default function Hero({ stats, statsLoading, statsError, onRetryStats }) {
+export default function Hero({
+  stats,
+  statsLoading,
+  statsError,
+  onRetryStats,
+  latestReport,
+  reportsLoading,
+}) {
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-8 pt-10 sm:px-6 sm:pb-12 sm:pt-16">
-      <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
-        {/* Left: Editorial copy and action buttons */}
-        <div className="space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3.5 py-1.5 shadow-sm">
-            <span
-              className="h-2 w-2 rounded-full bg-emerald-500 motion-safe:animate-pulse"
-              aria-hidden="true"
-            />
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#123B65]">
-              LIVE · SDG 6 · CLEAN WATER &amp; SANITATION
-            </span>
+    <div>
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#123B65] via-[#168AAD] to-[#48B8A0] text-white">
+        {/* Static blobs and ripple rings create a water-like background without images. */}
+        <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#48B8A0]/30 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute right-0 top-16 h-96 w-96 rounded-full bg-[#123B65]/35 blur-3xl" aria-hidden="true" />
+        <svg
+          className="pointer-events-none absolute right-[-10%] top-[-12%] h-[560px] w-[560px] opacity-25 sm:right-[4%] sm:top-[-18%]"
+          viewBox="0 0 600 600"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="300" cy="300" r="110" stroke="white" strokeWidth="1" />
+          <circle cx="300" cy="300" r="175" stroke="white" strokeWidth="1" />
+          <circle cx="300" cy="300" r="240" stroke="white" strokeWidth="1" />
+          <circle cx="300" cy="300" r="305" stroke="white" strokeWidth="1" />
+        </svg>
+
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 pb-28 pt-14 sm:px-6 sm:pb-32 sm:pt-20 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8 lg:pt-24">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-white/90 backdrop-blur-sm">
+              <span className="h-2 w-2 rounded-full bg-[#48B8A0] motion-safe:animate-pulse" aria-hidden="true" />
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.16em]">
+                Live · Clean water reporting
+              </span>
+            </div>
+
+            <h1 className="mt-7 max-w-4xl text-5xl font-black leading-[0.98] tracking-[-0.04em] text-white sm:text-6xl lg:text-7xl">
+              <span className="block">Report water problems.</span>
+              <span className="mt-3 block bg-gradient-to-r from-[#A7F3D0] via-white to-white bg-clip-text text-transparent">
+                Track them until they are solved.
+              </span>
+            </h1>
+
+            <p className="mt-7 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+              JalSetu connects citizens and municipal water teams in one shared
+              ledger, keeping contamination, supply outages, and pipe leaks
+              visible from submission to resolution.
+            </p>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Button
+                asChild
+                size="lg"
+                className="bg-white text-[#123B65] shadow-xl hover:-translate-y-0.5 hover:bg-[#F4F8FB] motion-reduce:hover:translate-y-0"
+              >
+                <Link to="/new">Report an Issue</Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-white/50 bg-white/10 text-white shadow-lg hover:-translate-y-0.5 hover:border-white hover:bg-white/20 hover:text-white motion-reduce:hover:translate-y-0"
+              >
+                <Link to="/reports">Browse reports</Link>
+              </Button>
+            </div>
+
+            <p className="mt-4 text-sm font-medium tracking-normal text-white/85">
+              Built for citizens. Designed for accountability.
+            </p>
           </div>
 
-          <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-[#123B65] sm:text-5xl">
-            <span className="block">Report water problems.</span>
-            <span className="mt-1 block text-[#168AAD]">
-              Track them until they are solved.
-            </span>
-          </h1>
-
-          <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            JalSetu connects citizens and municipal water teams in one shared
-            ledger, keeping contamination, supply outages, and pipe leaks
-            visible from submission to resolution.
-          </p>
-
-          <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
-            <Link
-              to="/new"
-              className="inline-flex items-center justify-center rounded-xl bg-[#123B65] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#0f3154] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168AAD] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-            >
-              Report an Issue
-            </Link>
-
-            <Link
-              to="/reports"
-              className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#172B4D] underline-offset-4 transition hover:-translate-y-0.5 hover:border-[#168AAD] hover:text-[#123B65] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168AAD] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-            >
-              Browse reports
-            </Link>
-          </div>
-
-          <p className="text-xs font-semibold tracking-wide text-slate-500">
-            <span className="mr-1.5 text-[#168AAD]" aria-hidden="true">
-              ✦
-            </span>
-            Built for citizens. Designed for accountability.
-          </p>
+          <HeroFloatStack
+            stats={stats}
+            statsLoading={statsLoading}
+            statsError={statsError}
+            onRetryStats={onRetryStats}
+            latestReport={latestReport}
+            reportsLoading={reportsLoading}
+          />
         </div>
 
-        {/* Right: Layered Water Status Board */}
-        <StatusPanel
-          stats={stats}
-          loading={statsLoading}
-          error={statsError}
-          onRetry={onRetryStats}
-        />
-      </div>
+        <svg
+          className="absolute bottom-[-1px] left-0 h-20 w-full"
+          viewBox="0 0 1440 120"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 70C180 112 300 110 480 72C650 36 775 32 940 66C1110 101 1260 113 1440 54V120H0Z"
+            fill="#F4F8FB"
+          />
+        </svg>
+      </section>
 
-      {/* Thin strip of uppercase keywords separated by dots */}
-      <div className="mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-y border-slate-200/80 py-3.5 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500 sm:mt-14">
-        <span>CITIZEN REPORTS</span>
-        <span className="text-[#168AAD]" aria-hidden="true">
-          ●
-        </span>
-        <span>AUTHORITY ACTION</span>
-        <span className="text-[#48B8A0]" aria-hidden="true">
-          ●
-        </span>
-        <span>TRANSPARENT TRACKING</span>
-      </div>
-    </section>
+      <StatsStrip stats={stats} loading={statsLoading} error={statsError} />
+    </div>
   );
 }

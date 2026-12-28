@@ -1,6 +1,7 @@
 // Purpose: Loads and composes the public landing page sections.
 import { useCallback, useEffect, useState } from 'react';
 import { getReports, getStats } from '../api';
+import BlurFade from '../components/ui/BlurFade';
 import FinalCta from '../components/landing/FinalCta';
 import Hero from '../components/landing/Hero';
 import HowItWorks from '../components/landing/HowItWorks';
@@ -8,7 +9,6 @@ import IssueTypes from '../components/landing/IssueTypes';
 import LandingFooter from '../components/landing/LandingFooter';
 import LandingHeader from '../components/landing/LandingHeader';
 import LatestReports from '../components/landing/LatestReports';
-import SdgSection from '../components/landing/SdgSection';
 
 /**
  * Public landing page rendered at "/" outside the sidebar app shell.
@@ -57,32 +57,47 @@ export default function LandingPage() {
     loadReports();
   }, [loadStats, loadReports]);
 
+  const latestReport = [...reports]
+    .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+    [0];
+
   return (
     <div className="flex min-h-screen flex-col bg-[#F4F8FB] font-sans text-[#172B4D]">
       <LandingHeader />
 
       <main className="flex-1">
-        <Hero
-          stats={stats}
-          statsLoading={statsLoading}
-          statsError={statsError}
-          onRetryStats={loadStats}
-        />
-        <HowItWorks />
-        <IssueTypes
-          stats={stats}
-          statsLoading={statsLoading}
-          statsError={statsError}
-          onRetryStats={loadStats}
-        />
-        <LatestReports
-          reports={reports}
-          loading={reportsLoading}
-          error={reportsError}
-          onRetry={loadReports}
-        />
-        <SdgSection />
-        <FinalCta />
+        <BlurFade>
+          <Hero
+            stats={stats}
+            statsLoading={statsLoading}
+            statsError={statsError}
+            onRetryStats={loadStats}
+            latestReport={latestReport}
+            reportsLoading={reportsLoading}
+          />
+        </BlurFade>
+        <BlurFade delay={0.04}>
+          <HowItWorks />
+        </BlurFade>
+        <BlurFade delay={0.08}>
+          <IssueTypes
+            stats={stats}
+            statsLoading={statsLoading}
+            statsError={statsError}
+            onRetryStats={loadStats}
+          />
+        </BlurFade>
+        <BlurFade delay={0.08}>
+          <LatestReports
+            reports={reports}
+            loading={reportsLoading}
+            error={reportsError}
+            onRetry={loadReports}
+          />
+        </BlurFade>
+        <BlurFade delay={0.08}>
+          <FinalCta />
+        </BlurFade>
       </main>
 
       <LandingFooter />
